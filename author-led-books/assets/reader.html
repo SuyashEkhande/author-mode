@@ -1,0 +1,54 @@
+<!doctype html><!-- author-led-books -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Book workspace</title>
+<style>
+:root{--ink:#242c29;--pine:#254c43;--paper:#faf8f1;--rule:#cecfc1;--muted:#535f55;color:var(--ink);background:var(--paper);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:var(--pine);color:#fffaf0;padding:clamp(1.4rem,4vw,3.4rem) max(5vw,calc((100vw - 72rem)/2))}h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:normal;line-height:1.15;margin:.4em 0}h1{font-size:clamp(2.2rem,6vw,4.2rem)}h2{font-size:2.1rem}h3{font-size:1.55rem}p{margin:.6em 0 1em}main,nav{max-width:72rem;margin:auto;padding:1rem 5vw}main{padding-bottom:5rem}nav{display:flex;flex-wrap:wrap;gap:.35rem;border-bottom:1px solid var(--rule)}button,select{font:inherit;background:transparent;border:1px solid var(--rule);border-radius:.28rem;padding:.4rem .7rem;color:var(--ink);cursor:pointer}button[aria-current=true]{background:var(--pine);color:white}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cb7e32;outline-offset:2px}a{color:var(--pine)}small,.sub{color:var(--muted)}.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0 2rem}.sheet{margin:2rem auto;max-width:40rem}.prose{font:1.19rem/1.79 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.scene+.scene{border-top:1px solid var(--rule);padding-top:1rem;margin-top:2rem}.note{border-left:3px solid #a8b5a3;padding:.1rem 1rem;margin:1.5rem 0;max-width:55rem;white-space:pre-wrap;overflow-wrap:anywhere}aside{padding:1rem;border:1px solid #c99862}.edge{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.edge a{background:#eef0e8;padding:.35rem .75rem;border:1px solid var(--rule);border-radius:.3rem;text-decoration:none}.edge a:hover{text-decoration:underline}.edge span{font-size:.9rem;color:var(--muted)}select{max-width:100%}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}@media(max-width:600px){nav{gap:.25rem}nav button{font-size:.9rem}main{padding:1rem}h2{font-size:1.7rem}}
+</style></head><body><header><h1 id="title"></h1><div id="byline"></div></header><nav aria-label="Workspace"></nav><main id="view"></main><noscript>Enable JavaScript to use this offline reader.</noscript>
+<script id="book-data" type="application/json">__BOOK_DATA__</script>
+<script>
+"use strict";
+const book=JSON.parse(document.querySelector("#book-data").textContent);
+const view=document.querySelector("#view"),nav=document.querySelector("nav");
+document.title=book.title||"Untitled book";
+document.querySelector("#title").textContent=document.title;
+document.querySelector("#byline").textContent=book.author;
+const tabs=["Read","Resume","Blueprint","Characters and world","Author’s desk","Voice","Publishing"];
+const labels=new Map(), chapters=new Map();
+book.chapters.forEach((c,i)=>{labels.set(c.id,c.title);chapters.set(c.id,i);for(const s of c.scenes){labels.set(s.id,s.title);chapters.set(s.id,i)}});
+book.notes.forEach(n=>labels.set(n.id,n.title));
+let chapter=0,single=false,filter="";
+function el(tag,parent,value,cls){const node=document.createElement(tag);if(value!==undefined)node.textContent=value;if(cls)node.className=cls;parent.append(node);return node}
+function button(parent,label,handler){const b=el("button",parent,label);b.onclick=handler;return b}
+function jump(parent,id){const a=el("a",parent,labels.get(id));a.href="#item/"+id;return a}
+function select(parent,name,items,value,change){const s=el("select",parent);s.setAttribute("aria-label",name);for(const [key,title] of items){const o=el("option",s,title);o.value=key}s.value=value;s.onchange=()=>change(s.value);return s}
+function read(){
+ if(!book.chapters.length){el("p",view,"Your manuscript will appear here when you add your first scene.");return}
+ const tools=el("div",view,undefined,"tools");
+ select(tools,"Reading mode",[["all","Continuous scroll"],["one","One chapter"]],single?"one":"all",v=>{single=v==="one";draw("Read")});
+ select(tools,"Chapter",book.chapters.map((c,i)=>[String(i),c.title]),String(chapter),v=>{chapter=Number(v);location.hash="item/"+book.chapters[chapter].id});
+ if(single){for(const [name,step] of [["Previous", -1],["Next",1]]){const dest=chapter+step;button(tools,name,()=>{location.hash="item/"+book.chapters[dest].id}).disabled=dest<0||dest>=book.chapters.length}}
+ book.chapters.forEach((c,i)=>{if(single&&i!==chapter)return;const art=el("article",view,undefined,"sheet");art.id="node-"+c.id;el("h2",art,c.title);
+ for(const s of c.scenes){const box=el("section",art,undefined,"scene");box.id="node-"+s.id;el("div",box,s.text,"prose")}});
+}
+function blueprint(){
+ const list=el("ol",view);for(const c of book.chapters){const li=el("li",list);jump(li,c.id);const scenes=el("ul",li);for(const s of c.scenes)jump(el("li",scenes),s.id)}
+ el("h3",view,"Connections");
+ if(!book.links.length){el("p",view,"Linked scenes and planning notes appear here.");return}
+ select(view,"Filter connections",[["","All connections"],...labels],filter,v=>{filter=v;draw("Blueprint")});
+ let count=0;for(const l of book.links){if(filter&&filter!==l.from&&filter!==l.to)continue;const row=el("div",view,undefined,"edge");jump(row,l.from);el("span",row,"→ "+l.label+" →");jump(row,l.to);count++}if(!count)el("p",view,"No connections for this item.");
+}
+function draw(tab,target){
+ view.replaceChildren();for(const b of nav.children)b.setAttribute("aria-current",String(b.textContent===tab));
+ if(tab==="Read")read();else{
+ el("h2",view,tab);
+ if(tab==="Resume"&&book.warnings.length){const box=el("aside",view);el("strong",box,"Review after revision");for(const w of book.warnings){const msg=el("p",box,w.message);for(const id of w.targets){msg.append(" · ");jump(msg,id)}}}
+ if(tab==="Blueprint")blueprint();
+ const notes=book.notes.filter(n=>n.section===tab);for(const n of notes){const art=el("article",view,undefined,"note");art.id="node-"+n.id;el("small",art,n.state+" · "+n.origin);el("h3",art,n.title);el("p",art,n.body);for(const e of n.evidence){const line=el("div",art);jump(line,e.scene);const source=book.chapters[chapters.get(e.scene)].scenes.find(s=>s.id===e.scene);if(source.digest!==e.digest)el("small",line," · reread revised scene")}}
+ if(!notes.length&&tab!=="Blueprint")el("p",view,"No entries yet.");
+ }
+ if(target)document.getElementById("node-"+target)?.scrollIntoView();
+}
+function route(){const key=location.hash.slice(1);if(key.startsWith("item/")){const id=key.slice(5);if(chapters.has(id)){chapter=chapters.get(id);draw("Read",id);return}const n=book.notes.find(x=>x.id===id);if(n){draw(n.section,id);return}}
+ const tab=tabs.find(t=>encodeURIComponent(t)===key)||"Read";draw(tab)}
+for(const t of tabs){button(nav,t,()=>{location.hash=encodeURIComponent(t)})}
+window.addEventListener("hashchange",route);route();
+</script></body></html>

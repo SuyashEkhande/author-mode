@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "title": "Alice’s Adventures in Wonderland",
+  "author": "Lewis Carroll · Excerpt study",
+  "chapters": [
+    {
+      "id": "first",
+      "title": "Down the Rabbit-Hole",
+      "scenes": [
+        {
+          "id": "fall",
+          "title": "Following the Rabbit",
+          "file": "manuscript/fall.txt"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "title": "The Pool of Tears",
+      "scenes": [
+        {
+          "id": "wonder",
+          "title": "Alice speaks",
+          "file": "manuscript/wonder.txt"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "recap",
+      "section": "Resume",
+      "title": "Alice follows",
+      "body": "She goes after the Rabbit before considering how to return. The consequence of that choice is open at this moment.",
+      "state": "draft evidence",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "fall",
+          "digest": "6c44c88742f92e238df00dd8365788e96386c5d8087ea4a930276874e26c79b7"
+        }
+      ]
+    },
+    {
+      "id": "alice",
+      "section": "Characters and world",
+      "title": "Alice",
+      "body": "Curiosity shows up as movement before she has time to consider a way back.",
+      "state": "observation",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "fall",
+          "digest": "6c44c88742f92e238df00dd8365788e96386c5d8087ea4a930276874e26c79b7"
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "section": "Blueprint",
+      "title": "The unanswered practical question",
+      "body": "The sentence makes the reader notice a way out at the very moment Alice neglects it.",
+      "state": "observation",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "fall",
+          "digest": "6c44c88742f92e238df00dd8365788e96386c5d8087ea4a930276874e26c79b7"
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "section": "Voice",
+      "title": "A word that grows",
+      "body": "The repeated comparative lets surprise stretch the language.",
+      "state": "observation",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "wonder",
+          "digest": "374924a7c7dc482365df9a448cd2753d155f9402ad58b0e8a16ba4af56821699"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "section": "Author’s desk",
+      "title": "About this reading sample",
+      "body": "Two brief excerpts from Lewis Carroll’s Alice’s Adventures in Wonderland (1865), chapters I and II. Editorial notes illustrate how the workspace works. Primary text: https://www.gutenberg.org/ebooks/11",
+      "state": "observation",
+      "origin": "Showcase editor",
+      "evidence": []
+    },
+    {
+      "id": "reader",
+      "section": "Publishing",
+      "title": "A sample for a read-aloud session",
+      "body": "Try reading the exclamation aloud. Ask which word the listener remembers. This is an example of a proposed reader test.",
+      "state": "intention",
+      "origin": "Showcase editor",
+      "evidence": []
+    }
+  ],
+  "links": [
+    {
+      "from": "alice",
+      "label": "acts in",
+      "to": "fall"
+    },
+    {
+      "from": "fall",
+      "label": "raises",
+      "to": "hook"
+    },
+    {
+      "from": "sound",
+      "label": "heard in",
+      "to": "wonder"
+    }
+  ]
+}

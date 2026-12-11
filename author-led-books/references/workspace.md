@@ -1,0 +1,39 @@
+# The book folder
+
+Run the bundled script with Python 3.9 or later. Resolve its path relative to this skill's SKILL.md. Use an absolute book path outside the installed skill and the public showcase. The project is private by default in the sense that the tool writes locally and performs no network operations. Choose a folder with appropriate filesystem access.
+
+    python3 scripts/book.py init "/path/to/new/book"
+    python3 scripts/book.py render "/path/to/book"
+    python3 scripts/book.py check "/path/to/book"
+    python3 scripts/book.py digests "/path/to/book"
+    python3 scripts/book.py export "/path/to/book" --output "/path/to/release-v1.html"
+
+    python3 scripts/book.py export "/path/to/book" --output "/path/to/book-v1.epub" --language en-IN
+
+Init creates a fresh directory, book.json, an empty manuscript directory and book.html. For existing books use render. Keep book.json and the UTF-8 scene files together. Open book.html with a browser, with JavaScript enabled, offline. The HTML is a read-only snapshot. Edit the sources and rebuild after every accepted change. A copied HTML includes the full manuscript, notes and spoilers. Export creates a separate manuscript-only HTML for typesetting or a text-only EPUB 3 with a linked contents page for Kindle preview. Supply the actual manuscript language. Upload the front cover separately on KDP.
+
+## Source model, version 1
+
+The empty manifest has version (1), title, author, chapters, notes and links. Empty title and author are valid during writing. Each chapter has id, title and an ordered scenes list. Each scene has id, a working title, and file (a relative .txt path inside manuscript). UTF-8 plain text supports dialogue, line and paragraph breaks. Working scene titles are navigation labels, omitted from the release. For books with illustrations, footnotes, verse-specific layout or rich typography, retain original assets and formatting separately, then integrate them during production. Keep original input documents when importing and verify the text against them.
+
+Use unique stable lowercase IDs starting with a letter, with hyphens and digits allowed. Order in chapters and scenes is reading order. Link to scene IDs regardless of chapter moves. Example structure below uses neutral field descriptions. Supply real facts from the author when populating a project.
+
+    {"id":"ch-one","title":"Chapter one","scenes":[
+      {"id":"opening","title":"Opening scene","file":"manuscript/opening.txt"}
+    ]}
+
+A note has id, section, state, origin, title, body and evidence. Use the section names exactly: Resume, Blueprint, Characters and world, Author’s desk, Voice, Publishing. States are draft evidence, intention, accepted, question, observation, discarded. Origin is free text such as “Author, planning conversation 12 December” or “Editorial observation on opening”. Notes can describe world rules, thread payoffs, decision history, scene recaps, claim evidence, sources or launch experiments. Put source URLs and verification dates in the body of research notes. Record significant chronology and POV knowledge in separate notes when they differ.
+
+An evidence entry has scene and digest. Run digests, reread the text, then attach the current SHA-256 to notes based on it. A draft evidence note requires at least one citation. An author intention can have an empty evidence list. Use a precise paragraph cue in the body if a scene is long. After a revision, render shows which citations need review. Verify the meaning before renewing the digest. The checker identifies stale evidence and registered ordering constraints. Detecting an unrecorded contradiction still requires reading the prose.
+
+    {"id":"direction","section":"Author’s desk","state":"intention",
+     "origin":"Author's last session","title":"Next decision",
+     "body":"Copy or faithfully summarize the author's direction here.","evidence":[]}
+
+Links have from, label and to. Endpoints can be any chapter, scene or note. Example labels include “changes”, “questions”, “appears in” and “pays off”. Use the specific label “must precede” between scenes only for an explicit requirement about disclosure in reading order. A flashback's calendar order alone does not impose this constraint.
+
+## Revision and release
+
+Before a substantial edit, retain an earlier version of the affected sources. Read current files immediately before changing them. Edit only the intended records and stop to reconcile simultaneous edits by another writer if present. Do not rebuild book.json from chat history. When updating several files, prepare new scene files first, update references, check, then regenerate HTML. A failed check preserves the sources. Recover unlisted scenes by linking them or moving retired material into an archive outside manuscript. Render writes its output atomically.
+
+For a release, confirm current book title, byline, order, chapter titles and contents with the author. Set each scene's optional release_digest to its current digest only after author approval. Revisions invalidate that scene's approval. Resolve review items, run export to a new path and inspect the result. The exported HTML excludes research records, working titles, relationship labels and release notes. Use the publishing runbook to prepare and proof the intended retailer formats.
