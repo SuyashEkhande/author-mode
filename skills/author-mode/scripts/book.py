@@ -122,6 +122,8 @@ def load(root):
 
 def render(root, data):
     template = TEMPLATE.read_text(encoding="utf-8")
+    template = template.replace("__WORKSPACE_CSS__", TEMPLATE.with_name("workspace.css").read_text(encoding="utf-8"))
+    template = template.replace("__DASHBOARD_JS__", TEMPLATE.with_name("dashboard.js").read_text(encoding="utf-8"))
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     target = root / "book.html"
     if target.exists():

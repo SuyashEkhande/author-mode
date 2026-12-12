@@ -12,6 +12,12 @@ Run the bundled script with Python 3.9 or later. Resolve its path relative to th
 
 Init creates a fresh directory, book.json, an empty manuscript directory and book.html. For existing books use render. Keep book.json and the UTF-8 scene files together. Open book.html with a browser, with JavaScript enabled, offline. The HTML is a read-only snapshot. Edit the sources and rebuild after every accepted change. A copied HTML includes the full manuscript, notes and spoilers. Export creates a separate manuscript-only HTML for typesetting or a text-only EPUB 3 with a linked contents page for Kindle preview. Supply the actual manuscript language. Upload the front cover separately on KDP.
 
+## Dashboard
+
+Open Overview to inspect chapter lengths, scene approvals, unresolved editorial questions and registered continuity alerts. Select a chart bar to open a chapter. A heatmap cell counts distinct notes of that editorial area citing at least one scene in that chapter. Select the count to inspect the notes, then follow their citations into the manuscript. Search scans titles, scene text and note bodies. The reference library collects source URLs found in notes as well as scene citations.
+
+A draft word target is optional and lives in browser storage for the current workspace path on that device. The manuscript, notes and approvals live in the book folder. Browser storage restrictions may prevent a target from being saved. Re-render an existing project to upgrade its dashboard while keeping its source manifest.
+
 ## Source model, version 1
 
 The empty manifest has version (1), title, author, chapters, notes and links. Empty title and author are valid during writing. Each chapter has id, title and an ordered scenes list. Each scene has id, a working title, and file (a relative .txt path inside manuscript). UTF-8 plain text supports dialogue, line and paragraph breaks. Working scene titles are navigation labels, omitted from the release. For books with illustrations, footnotes, verse-specific layout or rich typography, retain original assets and formatting separately, then integrate them during production. Keep original input documents when importing and verify the text against them.

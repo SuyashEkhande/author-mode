@@ -21,7 +21,7 @@ Author Mode names the role the writer steps into. “Write the book you have in 
 
 | Day | Channel and opening | What to show | What would change our next move |
 |---|---|---|---|
-| 1 | GitHub profile and a personal account. “That book you keep saying you’ll write. What do you already have?” | Open a blank session, paste a real author-approved paragraph, show the first question. Link the working sample and README. | If visitors open the repo but ask what it does, move the example earlier. |
+| 1 | Repository README and a personal account. “That book you keep saying you’ll write. What do you already have?” | Open a blank session, paste a real author-approved paragraph, show the first question. Link the working sample and README. | If visitors open the repo but ask what it does, move the example earlier. |
 | 3 | Instagram Reel or YouTube Short. “I moved one reveal two chapters later. Who knows too much now?” | Record a staged sample with a declared order constraint. Move the scene, show the warning and click through to the passage. Label it a demo. | If viewers watch but never reach the sample, shorten the invitation and test the destination. |
 | 5 | A writing or self-publishing group that permits project demos. “What would you need to remember before returning to a manuscript after six weeks?” | Give a useful answer using a scene-linked recap. Offer the sample when the group permits it. | Look for writers who try it on an actual draft and identify the first point of friction. |
 | 7 | GitHub follow-up and a short personal post | Show one improvement based on real, permissioned feedback. Link its change or issue. | Choose the next improvement by repeated friction in first use. |

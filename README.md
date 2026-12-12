@@ -6,7 +6,7 @@
 
 Bring the part you already have. A paragraph in your notes app, a memory you keep returning to, or thirteen chapters you haven’t opened in months. Author Mode interviews you, keeps track of what you wrote, and helps you pick up the thread. You decide what happens and write the pages.
 
-[Try the live book workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Blueprint) · [Download the skill](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode.zip) · [Use the chat edition](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode-chat.md)
+[Try the live book workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview) · [Download the skill](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode.zip) · [Use the chat edition](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode-chat.md)
 
 ## Install
 
@@ -35,9 +35,9 @@ The first question is small enough to answer: **“What do you already have for 
 
 ## See it work
 
-Open **Blueprint** in the sample and follow *Alice → acts in → Following the Rabbit*. The link takes you to the passage behind the editorial observation. Move a reveal later in a real project and the checker can flag scenes you marked as depending on it. Edit a source scene and the recap that cites it gets flagged for rereading. [Open the interactive sample](https://suyashekhande.github.io/author-mode/showcase/book.html#Blueprint)
+Open the dashboard and choose a chapter bar to read its passages. Select a numbered cell in **Editorial coverage** to find the notes behind it. The sample uses short public-domain passages from all twelve chapters of *Alice’s Adventures in Wonderland*. The review queue, citations, and chart values come from those files. [Explore the workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview)
 
-![A chapter outline with links between Alice and the passages where she acts](showcase/blueprint.png)
+![Author Mode workspace with manuscript analytics, a chapter-length chart, a review queue and an editorial coverage matrix](showcase/workspace.png)
 
 | When you need help | What you get |
 |---|---|

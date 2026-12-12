@@ -8,6 +8,11 @@
       "title": "Down the Rabbit-Hole",
       "scenes": [
         {
+          "id": "excerpt-1",
+          "title": "The bank",
+          "file": "manuscript/excerpt-1.txt"
+        },
+        {
           "id": "fall",
           "title": "Following the Rabbit",
           "file": "manuscript/fall.txt"
@@ -22,6 +27,121 @@
           "id": "wonder",
           "title": "Alice speaks",
           "file": "manuscript/wonder.txt"
+        },
+        {
+          "id": "excerpt-2",
+          "title": "Alice considers her feet",
+          "file": "manuscript/excerpt-2.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-3",
+      "title": "A Caucus-Race and a Long Tale",
+      "scenes": [
+        {
+          "id": "excerpt-3",
+          "title": "The animals assemble",
+          "file": "manuscript/excerpt-3.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-4",
+      "title": "The Rabbit Sends in a Little Bill",
+      "scenes": [
+        {
+          "id": "excerpt-4",
+          "title": "Mistaken identity",
+          "file": "manuscript/excerpt-4.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-5",
+      "title": "Advice from a Caterpillar",
+      "scenes": [
+        {
+          "id": "excerpt-5",
+          "title": "The question of identity",
+          "file": "manuscript/excerpt-5.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-6",
+      "title": "Pig and Pepper",
+      "scenes": [
+        {
+          "id": "excerpt-6",
+          "title": "An invitation",
+          "file": "manuscript/excerpt-6.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-7",
+      "title": "A Mad Tea-Party",
+      "scenes": [
+        {
+          "id": "excerpt-7",
+          "title": "Three at the tea table",
+          "file": "manuscript/excerpt-7.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-8",
+      "title": "The Queen’s Croquet-Ground",
+      "scenes": [
+        {
+          "id": "excerpt-8",
+          "title": "White roses",
+          "file": "manuscript/excerpt-8.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-9",
+      "title": "The Mock Turtle’s Story",
+      "scenes": [
+        {
+          "id": "excerpt-9",
+          "title": "A change of manner",
+          "file": "manuscript/excerpt-9.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-10",
+      "title": "The Lobster Quadrille",
+      "scenes": [
+        {
+          "id": "excerpt-10",
+          "title": "An interrupted account",
+          "file": "manuscript/excerpt-10.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-11",
+      "title": "Who Stole the Tarts?",
+      "scenes": [
+        {
+          "id": "excerpt-11",
+          "title": "The courtroom",
+          "file": "manuscript/excerpt-11.txt"
+        }
+      ]
+    },
+    {
+      "id": "chapter-12",
+      "title": "Alice’s Evidence",
+      "scenes": [
+        {
+          "id": "excerpt-12",
+          "title": "The falling jury",
+          "file": "manuscript/excerpt-12.txt"
         }
       ]
     }
@@ -87,7 +207,7 @@
       "id": "study",
       "section": "Author’s desk",
       "title": "About this reading sample",
-      "body": "Two brief excerpts from Lewis Carroll’s Alice’s Adventures in Wonderland (1865), chapters I and II. Editorial notes illustrate how the workspace works. Primary text: https://www.gutenberg.org/ebooks/11",
+      "body": "A selection of public-domain passages from all twelve chapters of Lewis Carroll’s Alice’s Adventures in Wonderland (1865). Word counts measure these excerpts. Editorial notes are examples for this workspace. Source: https://www.gutenberg.org/ebooks/11",
       "state": "observation",
       "origin": "Showcase editor",
       "evidence": []
@@ -100,6 +220,146 @@
       "state": "intention",
       "origin": "Showcase editor",
       "evidence": []
+    },
+    {
+      "id": "study-0",
+      "section": "Characters and world",
+      "state": "question",
+      "title": "The Rabbit’s mistake",
+      "body": "What does the Rabbit assume about Alice when he addresses her?",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-4",
+          "digest": "798b28f03fe6a41259d0de339853a3e5342eb0b386c0935a1ec643927c38e743"
+        }
+      ]
+    },
+    {
+      "id": "study-1",
+      "section": "Blueprint",
+      "state": "observation",
+      "title": "An identity thread",
+      "body": "The Caterpillar makes Alice’s changing sense of herself into an explicit question.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-5",
+          "digest": "76a8eeebe5f93cde4d6dccbcff658dfd39969e4abbedc3b02f0b1da1f63f465b"
+        }
+      ]
+    },
+    {
+      "id": "study-2",
+      "section": "Voice",
+      "state": "observation",
+      "title": "The narrator steps aside",
+      "body": "Parenthetical asides let the reader follow the distinction Alice makes between observation and inference.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-6",
+          "digest": "507ba87fec78a3820ad2126e6443def6383bfb53e998c891400052f050bf725f"
+        }
+      ]
+    },
+    {
+      "id": "study-3",
+      "section": "Characters and world",
+      "state": "observation",
+      "title": "A table with its own rules",
+      "body": "The arrangement at tea makes Alice an outsider before anyone addresses her.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-7",
+          "digest": "b1cf62b4866b6f3d13a8c81e9258295daf0075420647552c191da657cb04194a"
+        }
+      ]
+    },
+    {
+      "id": "study-4",
+      "section": "Blueprint",
+      "state": "question",
+      "title": "The painted flowers",
+      "body": "What does the red paint let the reader infer before the court arrives?",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-8",
+          "digest": "a5ba437553adf4cafaf03c1e1e20730b401f56e26b46176c1af71ef49663bc44"
+        }
+      ]
+    },
+    {
+      "id": "study-5",
+      "section": "Voice",
+      "state": "observation",
+      "title": "The Duchess’s greeting",
+      "body": "An unexpectedly affectionate greeting shifts the tone of the encounter.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-9",
+          "digest": "931bf85308ee0b5e00011fd48eafdaddda39079d45acd8b0e7e2f16324ffc74d"
+        }
+      ]
+    },
+    {
+      "id": "study-6",
+      "section": "Resume",
+      "state": "draft evidence",
+      "title": "A gathered court",
+      "body": "The witnesses and court gather in front of Alice. She starts to identify what she has read about.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-11",
+          "digest": "2724e27890c22f0f60a3b8a5b97c879336eac3dea257774bbd7c0d7694441954"
+        }
+      ]
+    },
+    {
+      "id": "study-7",
+      "section": "Blueprint",
+      "state": "observation",
+      "title": "An unintended consequence",
+      "body": "Alice’s size carries a consequence for the assembled jury.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-12",
+          "digest": "8d3b5f8ec41547955cbc19568c4f1739fbac367aa059e698a2493fea4ee2d1e9"
+        }
+      ]
+    },
+    {
+      "id": "study-8",
+      "section": "Characters and world",
+      "state": "observation",
+      "title": "A crowd as a character",
+      "body": "The assembled animals bring their own concerns to what seems like a simple practical problem.",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-3",
+          "digest": "b17fd21821cdebf3bdd9bfe3edae5ec69bba029380303f0c27f8986fe86c1a25"
+        }
+      ]
+    },
+    {
+      "id": "study-9",
+      "section": "Voice",
+      "state": "question",
+      "title": "Grief in a gesture",
+      "body": "What does the pause before the Mock Turtle speaks make the reader expect?",
+      "origin": "Showcase editor",
+      "evidence": [
+        {
+          "scene": "excerpt-10",
+          "digest": "c4bbdca4790657ee49fe657aa786e6057f48ed821255d18040180ace554fd8d4"
+        }
+      ]
     }
   ],
   "links": [
@@ -117,6 +377,56 @@
       "from": "sound",
       "label": "heard in",
       "to": "wonder"
+    },
+    {
+      "from": "study-0",
+      "label": "examines",
+      "to": "excerpt-4"
+    },
+    {
+      "from": "study-1",
+      "label": "examines",
+      "to": "excerpt-5"
+    },
+    {
+      "from": "study-2",
+      "label": "examines",
+      "to": "excerpt-6"
+    },
+    {
+      "from": "study-3",
+      "label": "examines",
+      "to": "excerpt-7"
+    },
+    {
+      "from": "study-4",
+      "label": "examines",
+      "to": "excerpt-8"
+    },
+    {
+      "from": "study-5",
+      "label": "examines",
+      "to": "excerpt-9"
+    },
+    {
+      "from": "study-6",
+      "label": "examines",
+      "to": "excerpt-11"
+    },
+    {
+      "from": "study-7",
+      "label": "examines",
+      "to": "excerpt-12"
+    },
+    {
+      "from": "study-8",
+      "label": "examines",
+      "to": "excerpt-3"
+    },
+    {
+      "from": "study-9",
+      "label": "examines",
+      "to": "excerpt-10"
     }
   ]
 }
