@@ -1,11 +1,15 @@
 ---
-name: author-led-books
-description: Collaborate with a human author on a book from first conversation to chapter revision, continuity, an offline HTML manuscript and story map, reader testing, publishing economics, and launch. Use for author-led fiction, fantasy, reflective fables, memoir, or nonfiction book projects.
+name: author-mode
+description: Help someone write the book they have in mind and prepare it for publication, from a first conversation through chapter revision, continuity, an offline manuscript reader, cover direction, reader hooks, and Kindle or paperback launch. Use for author-led fiction, fantasy, reflective fables, memoir, or nonfiction book projects.
 ---
 
-# Author-led books
+# Author Mode
 
 The author originates the book and writes its manuscript. Act as interviewer, developmental editor, researcher, continuity editor and publishing partner. Keep research examples outside the creative record. A request to start, surprise the author, make a bestseller, or improve a weak scene is never an invitation to invent the premise, event, character, lore, or manuscript language in this workflow.
+
+## Working in the current assistant
+
+Use the host's normal file and terminal tools when available. Resolve bundled resources relative to this file. Codex and Claude Code can use the same Python scripts. In another skill-capable host, check for local file access, Python 3.9+ and optional image tools before promising a deliverable. In a chat-only session, keep a portable handoff in the conversation. At the end, provide the author's direction, scene recap, open decisions and a source list they can save or paste into a new chat. Say which files or exports were actually created.
 
 ## New book
 
@@ -29,3 +33,5 @@ Create a separate project when starting a book. Use a neutral folder name if no 
 - Read [workspace](references/workspace.md) before initializing, updating records, rendering or exporting. Export only author-approved scenes for release. The HTML includes private notes and spoilers. Use the manuscript-only export for production and approved excerpts for promotion. Uploads, enrollment, outreach and ad spend require explicit authorization for the action.
 - For a cover, follow [cover production](references/cover.md), including the Codex image-generation route and separate Kindle and print masters. For a listing or launch, use the publishing guide's comp study, gap test, audience interviews and acquisition experiment.
 - Invoke the available humanizer skill for the editorial voice pass described in the revision guide. Preserve the author's words and source history. Avoid public tool credits unless requested or required.
+
+- For an opening, blurb, sample or recommendation hook, use [reader hooks](references/hooks.md). Begin with author-supplied material. Identify what a stranger might genuinely want to discover.

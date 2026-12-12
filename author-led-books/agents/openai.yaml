@@ -1,4 +1,0 @@
-interface:
-  display_name: "Author-led Books"
-  short_description: "Write and publish a book in your own voice"
-  default_prompt: "Use $author-led-books to start a book with me. Ask what I already have."

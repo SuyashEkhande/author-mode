@@ -1,34 +1,52 @@
-# Author-led Books
+![Author Mode, a manuscript page folding into a bound book](media/author-mode-banner.jpg)
 
-A Codex skill for the writer who wants to keep the pen. Bring a memory, a scene, a question or a pile of chapters. The skill helps interview, edit, remember, and prepare a book for publication. New workspaces begin empty.
+# Author Mode
 
-[Explore the sample workspace](showcase/book.html) · [Read the craft library](author-led-books/references/craft.md) · [Publishing guide](author-led-books/references/publishing.md)
+**Write the book you have in mind. Get it ready to publish.**
 
-Download the sample HTML and open it in a browser to explore the offline reader. The showcase uses two short public-domain excerpts from Lewis Carroll. Each new book gets its own manuscript, planning records and visual outline.
+Bring the part you already have. A paragraph in your notes app, a memory you keep returning to, or thirteen chapters you haven’t opened in months. Author Mode interviews you, keeps track of what you wrote, and helps you pick up the thread. You decide what happens and write the pages.
 
-![The sample book outline with scene and character connections](showcase/blueprint.png)
+[Try the live book workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Blueprint) · [Download the skill](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode.zip) · [Use the chat edition](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode-chat.md)
 
 ## Install
 
-Copy the entire `author-led-books` folder into your Codex skills directory (normally `~/.codex/skills/`). If you already have a copy, back it up before replacing it. Start a new Codex chat in the folder where you want to write. Python 3.9+ runs the local tools using only the standard library. The image-generation and Humanizer integrations use the corresponding capabilities when available.
+From your writing project, run this command and choose your assistant.
 
-## Work with a book
+```sh
+npx skills add SuyashEkhande/author-mode --skill author-mode
+```
 
-- **Begin.** “Use $author-led-books. I have a few notes for a book. Interview me.”
-- **Resume.** “Use $author-led-books with this book folder. Catch me up through the last scene and remind me what I left open.”
-- **Develop.** “I know the next event. Help me compare where to reveal it.”
-- **Revise.** “I moved a discovery two chapters later. Which later scenes depend on it?”
-- **Publish.** “Prepare my Kindle and paperback packet for my chosen market. Show the margin, cover requirements and the proofing work.”
-- **Launch.** “Study comparable books, identify a testable gap, and plan three excerpt reels with a way to measure sample visits.”
+The skills CLI requires Node.js 22.20+. To install across projects in one assistant, use the corresponding command. [Installer documentation](https://github.com/vercel-labs/skills)
 
-## What travels with the manuscript
+| Assistant | Install or open | First use |
+|---|---|---|
+| Codex | `npx skills add SuyashEkhande/author-mode --skill author-mode -g -a codex` | Type `$author-mode` in a fresh chat. |
+| Claude Code | `npx skills add SuyashEkhande/author-mode --skill author-mode -g -a claude-code` | Type `/author-mode` in a fresh session. |
+| Other Agent Skills clients | Use the interactive installer above or place the complete `skills/author-mode` folder in your client's skills directory. | Ask the assistant to use Author Mode. Local rendering and export require filesystem access and Python 3.9+. |
+| Chat assistants with file upload or pasted instructions | Download the chat edition above and attach it or paste it into a conversation. | Ask to start a book. Save the session handoff when you want to resume elsewhere. |
 
-A book folder holds plain text scene files and a JSON manifest. `book.html` brings them together as a scrolling or chapter-by-chapter reader with linked scene evidence, an outline, relationships, voice notes, a resume view and publishing decisions. It opens without a server. You can copy the entire folder to another computer.
+For a manual installation, extract the release ZIP and copy its `author-mode` directory into your client's skills folder. The local workspace tools use Python's standard library. Image generation uses the capabilities available in your assistant.
 
-Run `python3 author-led-books/scripts/book.py --help` for local commands. `check` verifies references, flags changed evidence, unlisted scenes and declared scene-order conflicts. Codex reviews the underlying prose for contradictions. `export` produces approved manuscript-only HTML or a reflowable text-only EPUB 3. Paperback interiors and full-wrap covers have their own typesetting and proofing workflow. [Workspace format and examples](author-led-books/references/workspace.md)
+## Your first minute
 
-The sample is public. Keep your own projects in the ignored `books/` directory or a separate private workspace. The private reader contains all notes and spoilers.
+> I have an idea for a book. Interview me. Start with what I already have.
 
-## Verify the tools
+The first question is small enough to answer: **“What do you already have for this book?”** If you bring a scene, the conversation begins there. When you return with a book folder, try **“Catch me up through the last scene and show me where I left a decision open.”**
 
-Run `python3 -m unittest discover -s tests -v` from the repository root.
+## See it work
+
+Open **Blueprint** in the sample and follow *Alice → acts in → Following the Rabbit*. The link takes you to the passage behind the editorial observation. Move a reveal later in a real project and the checker can flag scenes you marked as depending on it. Edit a source scene and the recap that cites it gets flagged for rereading. [Open the interactive sample](https://suyashekhande.github.io/author-mode/showcase/book.html#Blueprint)
+
+![A chapter outline with links between Alice and the passages where she acts](showcase/blueprint.png)
+
+| When you need help | What you get |
+|---|---|
+| Finding the shape of a book | An author-led interview and craft references spanning novels, reflective fables, memoir and practical nonfiction. [Craft library](skills/author-mode/references/craft.md) |
+| Writing the next chapter | A scene-linked recap, open questions and ways to stage the next event you supply. [Workspace guide](skills/author-mode/references/workspace.md) |
+| Finding an opening readers care about | A hook tied to a passage, a payoff and a reader test. [Reader hooks](skills/author-mode/references/hooks.md) |
+| Revising in your own voice | Evidence from your own pages, a revision sequence and a local comparison against references you supply. [Editorial guide](skills/author-mode/references/editorial.md) |
+| Preparing for publication | Manuscript-only HTML or text EPUB 3, cover direction, a Kindle and paperback checklist, pricing and excerpt campaigns. [Publishing guide](skills/author-mode/references/publishing.md) |
+
+Your local book workspace includes private planning notes and spoilers. Share the clean export or an approved excerpt. The live sample contains only public-domain excerpts and example notes.
+
+Run the project checks with `python3 -m unittest discover -s tests -v`. The [launch field notes](launch/plan.md) include the demo script and the assumptions being tested.

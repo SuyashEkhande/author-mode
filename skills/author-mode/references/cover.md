@@ -1,8 +1,8 @@
-# Cover art with Codex
+# Cover art
 
 Start with the actual title/byline, format, intended shelf, reader promise, author-approved images or motifs, the feeling to preserve, and what the author wants to avoid. If the author supplies no image direction, ask what image from their pages they would want a stranger to see. Study thumbnail conventions across current comparable books. Summarize composition, contrast and lettering choices. Keep other books' distinctive artwork, likenesses and logos out of the design unless the author holds appropriate rights.
 
-Use Codex's built-in image generation for a requested illustration or photographic plate. Follow the available imagegen skill when installed. For an attached reference identify whether it is an edit target, a subject to preserve, or a compositional reference. For an edit inspect the actual image and preserve approved details. If image generation is unavailable, deliver the author-approved prompt and layout spec and mark the illustration pending. Keep book work moving. A paid API fallback requires the author's choice.
+Use the current assistant's available image generator for a requested illustration or photographic plate. In Codex, prefer its built-in image generator. Follow the available imagegen skill when installed. For an attached reference identify whether it is an edit target, a subject to preserve, or a compositional reference. For an edit inspect the actual image and preserve approved details. If image generation is unavailable, deliver the author-approved prompt and layout spec and mark the illustration pending. Keep book work moving. A paid API fallback requires the author's choice.
 
 ## Production sequence
 

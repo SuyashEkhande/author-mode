@@ -1,0 +1,4 @@
+interface:
+  display_name: "Author Mode"
+  short_description: "Write and publish a book in your own voice"
+  default_prompt: "Use $author-mode to start a book with me. Ask what I already have."
