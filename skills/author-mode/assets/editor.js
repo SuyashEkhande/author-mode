@@ -1,16 +1,18 @@
 // The browser keeps a private overlay until the agent acknowledges each batch.
+const live = document.querySelector('meta[name="author-mode-local"]');
 const embedded = JSON.parse(document.querySelector("#book-data").textContent);
 const bookKey = "author-mode/v2/" + embedded.workspace_id + "/";
 const batchPrefix = bookKey + "batch/";
 let editorError = "", directory = null, importing = false;
 let base = embedded;
-try {
+if(!live)try {
   const cached = JSON.parse(localStorage.getItem(bookKey+"snapshot") || "null");
   if(cached && cached.workspace_id===embedded.workspace_id && cached.snapshot_at>base.snapshot_at)base=cached;
   for(const id of base.dashboard_receipts||[])localStorage.removeItem(batchPrefix+id);
 } catch { editorError="This browser could not restore the saved workspace."; }
 
 function pendingBatches(){
+  if(live)return [];
   const received=new Set(base.dashboard_receipts||[]), items=[];
   let count;try{count=localStorage.length}catch{editorError="Browser storage is unavailable. Open this book in a browser with local storage enabled.";return []}
   for(let i=0;i<count;i++){
@@ -92,6 +94,7 @@ async function commitOps(ops,route){
   const batch={id:crypto.randomUUID(),time:Date.now(),ops};
   const latest=projectedBook();if(editorError)throw new Error(editorError);
   applyBrowser(latest,batch);
+  if(live){await deskApi("/api/save",envelope([batch]));focusRoute(route);return}
   localStorage.setItem(batchPrefix+batch.id,JSON.stringify(batch));
   if(directory){
     try{await sendToFolder([batch])}catch{sessionStorage.setItem(bookKey+"notice","Saved on this device. Reconnect your book folder in Agent exchange to send changes.")}
@@ -122,8 +125,10 @@ function newForm(title){
   }};
 }
 function editChapter(c){
+  if(live)return writeChapter(c);
   const f=newForm(c?"Edit chapter":"New chapter");
   const title=field(f.area,"Chapter title",c?.title||"");
+  el("p",f.area,"Open your local writing desk to ask Codex or Claude about a passage.","desc");
   const original=c?.scenes||[];
   const inputs=(c?original:[{title:"Opening scene",text:""}]).map(s=>{
     const t=field(f.area,s.title,s.text,true);t.required=false;t.className="chapter-prose";return t;
@@ -196,7 +201,7 @@ function authorTools(parent){
   button(row,"New chapter",()=>editChapter(null));button(row,"Add character",()=>recordForm("character"));
   button(row,"Add plot thread",()=>recordForm("thread"));
   if(labels.size>1)button(row,"Connect records",linkForm);
-  link(row,"Agent exchange →","Exchange");
+  if(!live)link(row,"Agent exchange →","Exchange");
 }
 async function importSnapshot(snapshot){
   if(snapshot.workspace_id!==embedded.workspace_id||!Number.isFinite(snapshot.snapshot_at)||!Array.isArray(snapshot.chapters)||!Array.isArray(snapshot.notes)||!Array.isArray(snapshot.links)||snapshot.version!==1)throw new Error("Choose a snapshot rendered from this book folder.");

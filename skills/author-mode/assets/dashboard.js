@@ -27,9 +27,9 @@ function link(parent,text,tab,cls){
 const sections=[
   ["WORKSPACE",["Overview","Read","Resume","Review"]],
   ["STORY DEVELOPMENT",["Blueprint","Characters and world","Author’s desk","Voice"]],
-  ["PRODUCTION",["References","Publishing","Exchange"]]
+  ["PRODUCTION",(live?["References","Publishing"]:["References","Publishing","Exchange"])]
 ];
-tabs.push("Review","Exchange"); names.Exchange="Agent exchange";
+tabs.push("Review"); if(!live)tabs.push("Exchange"); names.Exchange="Agent exchange";
 for(const [group,items] of sections){
   el("span",nav,group,"nav-caption");
   for(const tab of items){

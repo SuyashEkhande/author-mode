@@ -14,6 +14,7 @@
 <script>
 "use strict";
 __EDITOR_JS__
+__WRITER_JS__
 const book=projectedBook();
 const view=document.querySelector("#view"),nav=document.querySelector("nav");
 document.title=book.title||"Untitled book";
@@ -29,7 +30,7 @@ function button(parent,label,handler){const b=el("button",parent,label);b.onclic
 function jump(parent,id){const a=el("a",parent,labels.get(id));a.href="#item/"+id;return a}
 function select(parent,name,items,value,change){const s=el("select",parent);s.setAttribute("aria-label",name);for(const [key,title] of items){const o=el("option",s,title);o.value=key}s.value=value;s.onchange=()=>change(s.value);return s}
 function read(){
- authorTools(view);
+ if(live){button(view,"New chapter",()=>editChapter(null)).className="primary"}else{authorTools(view)}
  if(!book.chapters.length){el("p",view,"Your manuscript will appear here when you add your first scene.");return}
  const tools=el("div",view,undefined,"tools");
  select(tools,"Reading mode",[["all","Continuous scroll"],["one","One chapter"]],single?"one":"all",v=>{single=v==="one";draw("Read")});
@@ -86,14 +87,16 @@ function draw(tab,target){
  if(target)document.getElementById("node-"+target)?.scrollIntoView({block:"center"});else window.scrollTo(0,0);
 }
 function route(){const key=location.hash.slice(1);if(key.startsWith("map/")){filter=key.slice(4);draw("Blueprint");return}if(key.startsWith("item/")){const id=key.slice(5);if(chapters.has(id)){chapter=chapters.get(id);draw("Read",id);return}const n=book.notes.find(x=>x.id===id);if(n){draw(n.section,id);return}}
- const tab=tabs.find(t=>encodeURIComponent(t)===key)||"Overview";draw(tab)}
+ const tab=tabs.find(t=>encodeURIComponent(t)===key)||(live?"Read":"Overview");draw(tab)}
 __DASHBOARD_JS__
 window.addEventListener("hashchange",route);route();
 try{
  const count=pendingBatches().length;
  if(count||editorError)document.querySelector("#folder-status").textContent=editorError?"Review agent exchange":count+" edits awaiting agent";
 }catch{}
+if(live){watchDesk()}else{
 restoreFolder();setInterval(()=>{if(!document.hidden)refreshFolder()},4500);
 window.addEventListener("focus",refreshFolder);
 window.addEventListener("storage",e=>{if(e.key?.startsWith(bookKey)&&!document.querySelector("dialog[open]"))location.reload()});
+}
 </script></body></html>

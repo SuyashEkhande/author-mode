@@ -122,20 +122,26 @@ def load(root):
     return data
 
 
-def render(root, data):
+def page(root, data):
     template = TEMPLATE.read_text(encoding="utf-8")
     template = template.replace("__WORKSPACE_CSS__", TEMPLATE.with_name("workspace.css").read_text(encoding="utf-8"))
     template = template.replace("__DASHBOARD_JS__", TEMPLATE.with_name("dashboard.js").read_text(encoding="utf-8"))
     template = template.replace("__EDITOR_JS__", TEMPLATE.with_name("editor.js").read_text(encoding="utf-8"))
+    template = template.replace("__WRITER_JS__", TEMPLATE.with_name("writer.js").read_text(encoding="utf-8"))
     data["workspace_id"] = exchange.project_id(root)
     data["snapshot_at"] = time.time_ns() // 1_000_000
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return template.replace("__BOOK_DATA__", payload)
+
+
+def render(root, data):
+    html = page(root, data)
     target = root / "book.html"
     if target.exists():
         require(target.read_bytes().startswith(b"<!doctype html><!-- author-led-books -->"),
                 "book.html already exists and belongs to another document")
     atomic_write(root / "author-mode.snapshot.json", json.dumps(data, ensure_ascii=False))
-    atomic_write(target, template.replace("__BOOK_DATA__", payload))
+    atomic_write(target, html)
 
 
 def export(data, target, language):
@@ -175,13 +181,19 @@ def export(data, target, language):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("init", "render", "check", "digests", "export", "sync"))
+    parser.add_argument("action", choices=("init", "render", "check", "digests", "export", "sync", "open"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("--output", type=Path, help="new manuscript-only HTML or EPUB")
     parser.add_argument("--language", help="language tag for EPUB, e.g. en-IN")
     parser.add_argument("--changes", type=Path, help="dashboard edits JSON to import with sync")
+    parser.add_argument("--port", type=int, default=0, help="local writing desk port")
+    parser.add_argument("--no-browser", action="store_true", help="print the link without opening it")
     args = parser.parse_args()
     root = args.folder.resolve()
+    if args.action == "open":
+        from desk import serve
+        serve(root, args.port, args.no_browser)
+        return 0
     if args.action == "init":
         init(root)
     if args.action == "sync":

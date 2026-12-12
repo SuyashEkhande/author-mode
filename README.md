@@ -35,9 +35,11 @@ The first question is small enough to answer: **“What do you already have for 
 
 ## Write in the dashboard
 
-Open **New chapter** to draft, or **Manuscript → Edit chapter** to revise existing scenes. Add a character or plot thread and choose what it connects to. The story map and charts reflect your saved edits immediately.
+Tell Codex or Claude **“Open my writing desk.”** Open a chapter and start typing. Your words save to the book folder.
 
-Use **Agent exchange** to connect the book folder or download a portable edits file. You can queue an editorial question against a particular scene. In Codex or Claude Code, ask Author Mode to sync this book. The agent merges your edits, checks continuity and renders the updated workspace. Linked browsers pick that snapshot up automatically. Other browsers can import it. Pending edits live on the device until exchanged. [Exchange and recovery guide](skills/author-mode/references/workspace.md)
+Highlight a passage, choose **Codex** or **Claude**, and ask your question. The reply appears beside your draft and stays with the passage. You can keep writing while you wait. Use **Story map** to add people, plot threads and links.
+
+The desk runs on your computer. Asking sends the selected words and your question through the agent CLI you signed into. The public sample and standalone HTML use the offline editor. [Local desk and offline guide](skills/author-mode/references/workspace.md)
 
 ## See it work
 
