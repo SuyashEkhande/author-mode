@@ -5,15 +5,16 @@
 <div class="shell">
 <aside id="rail"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Author Mode</div>
 <div class="project"><span class="nav-caption">CURRENT PROJECT</span><strong id="title"></strong><small id="byline"></small></div>
-<nav aria-label="Workspace"></nav><div class="rail-foot"><span class="status-dot"></span>Local workspace</div></aside>
+<nav aria-label="Workspace"></nav><div class="rail-foot"><span class="status-dot"></span><span id="folder-status">Local workspace</span></div></aside>
 <div class="stage"><header class="appbar"><button id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><span class="breadcrumb">Workspace <b>/</b> <strong id="crumb">Overview</strong></span><button id="find">Search workspace <kbd>⌘ K</kbd></button></header>
 <main id="content" tabindex="-1"><div id="view"></div></main></div></div>
-<dialog id="search"><div class="dialog-head"><input id="query" autocomplete="off" aria-label="Search chapters, scenes and notes" placeholder="Search chapters, scenes and notes"><button id="close-search" aria-label="Close search">×</button></div><div id="results"></div></dialog>
+<dialog id="editor-dialog"></dialog><dialog id="search"><div class="dialog-head"><input id="query" autocomplete="off" aria-label="Search chapters, scenes and notes" placeholder="Search chapters, scenes and notes"><button id="close-search" aria-label="Close search">×</button></div><div id="results"></div></dialog>
 <noscript>Enable JavaScript to open this offline workspace.</noscript>
 <script id="book-data" type="application/json">__BOOK_DATA__</script>
 <script>
 "use strict";
-const book=JSON.parse(document.querySelector("#book-data").textContent);
+__EDITOR_JS__
+const book=projectedBook();
 const view=document.querySelector("#view"),nav=document.querySelector("nav");
 document.title=book.title||"Untitled book";
 document.querySelector("#title").textContent=document.title;
@@ -28,20 +29,22 @@ function button(parent,label,handler){const b=el("button",parent,label);b.onclic
 function jump(parent,id){const a=el("a",parent,labels.get(id));a.href="#item/"+id;return a}
 function select(parent,name,items,value,change){const s=el("select",parent);s.setAttribute("aria-label",name);for(const [key,title] of items){const o=el("option",s,title);o.value=key}s.value=value;s.onchange=()=>change(s.value);return s}
 function read(){
+ authorTools(view);
  if(!book.chapters.length){el("p",view,"Your manuscript will appear here when you add your first scene.");return}
  const tools=el("div",view,undefined,"tools");
  select(tools,"Reading mode",[["all","Continuous scroll"],["one","One chapter"]],single?"one":"all",v=>{single=v==="one";draw("Read")});
  select(tools,"Chapter",book.chapters.map((c,i)=>[String(i),c.title]),String(chapter),v=>{chapter=Number(v);location.hash="item/"+book.chapters[chapter].id});
  if(single){for(const [name,step] of [["Previous", -1],["Next",1]]){const dest=chapter+step;button(tools,name,()=>{location.hash="item/"+book.chapters[dest].id}).disabled=dest<0||dest>=book.chapters.length}}
- book.chapters.forEach((c,i)=>{if(single&&i!==chapter)return;const art=el("article",view,undefined,"sheet");art.id="node-"+c.id;el("h2",art,c.title);
+ book.chapters.forEach((c,i)=>{if(single&&i!==chapter)return;const art=el("article",view,undefined,"sheet");art.id="node-"+c.id;el("h2",art,c.title);button(art,"Edit chapter",()=>editChapter(c));
  for(const s of c.scenes){const box=el("section",art,undefined,"scene");box.id="node-"+s.id;el("small",box,s.title,"scene-label");el("div",box,s.text,"prose")}});
 }
 function blueprint(){
+ authorTools(view);
  const {box,head}=panel(view,"Relationship explorer","Choose a record to follow its incoming and outgoing connections.");
  const endpoints=new Set(book.links.flatMap(l=>[l.from,l.to]));
- const options=[...labels].filter(([id])=>endpoints.has(id));
+ const options=[...labels];
  if(options.length){
-   const selected=filter||book.links[0].from;
+   const selected=labels.has(filter)?filter:(book.links[0]?.from||options[0][0]);
    select(head,"Focus record",options,selected,v=>{filter=v;draw("Blueprint")});
    const graph=el("div",box,undefined,"graph");
    for(const [direction,caption] of [["to","Incoming"],["center","Focus record"],["from","Outgoing"]]){
@@ -71,8 +74,9 @@ function draw(tab,target){
  document.querySelector("#crumb").textContent=names[tab];closeMenu();
  if(tab==="Overview")overview();else{
  const heading=el("div",view,undefined,"page-head");el("h1",heading,names[tab]);
- if(tab==="Read")read();else if(tab==="References")references();else{
+ if(tab==="Read")read();else if(tab==="Exchange")exchangeView();else if(tab==="References")references();else{
  if(tab==="Review"){reviewList(view);const {box}=panel(view,"Open questions");if(!questions.length)el("p",box,"No open editorial questions.","hint");for(const n of questions){const a=jump(box,n.id);a.className="source"}}
+ if(tab==="Characters and world")authorTools(view);
  if(tab==="Publishing")approvals();
  if(tab==="Resume"&&book.warnings.length)reviewList(view);
  if(tab==="Blueprint")blueprint();
@@ -81,8 +85,15 @@ function draw(tab,target){
  }}
  if(target)document.getElementById("node-"+target)?.scrollIntoView({block:"center"});else window.scrollTo(0,0);
 }
-function route(){const key=location.hash.slice(1);if(key.startsWith("item/")){const id=key.slice(5);if(chapters.has(id)){chapter=chapters.get(id);draw("Read",id);return}const n=book.notes.find(x=>x.id===id);if(n){draw(n.section,id);return}}
+function route(){const key=location.hash.slice(1);if(key.startsWith("map/")){filter=key.slice(4);draw("Blueprint");return}if(key.startsWith("item/")){const id=key.slice(5);if(chapters.has(id)){chapter=chapters.get(id);draw("Read",id);return}const n=book.notes.find(x=>x.id===id);if(n){draw(n.section,id);return}}
  const tab=tabs.find(t=>encodeURIComponent(t)===key)||"Overview";draw(tab)}
 __DASHBOARD_JS__
 window.addEventListener("hashchange",route);route();
+try{
+ const count=pendingBatches().length;
+ if(count||editorError)document.querySelector("#folder-status").textContent=editorError?"Review agent exchange":count+" edits awaiting agent";
+}catch{}
+restoreFolder();setInterval(()=>{if(!document.hidden)refreshFolder()},4500);
+window.addEventListener("focus",refreshFolder);
+window.addEventListener("storage",e=>{if(e.key?.startsWith(bookKey)&&!document.querySelector("dialog[open]"))location.reload()});
 </script></body></html>

@@ -27,9 +27,9 @@ function link(parent,text,tab,cls){
 const sections=[
   ["WORKSPACE",["Overview","Read","Resume","Review"]],
   ["STORY DEVELOPMENT",["Blueprint","Characters and world","Author’s desk","Voice"]],
-  ["PRODUCTION",["References","Publishing"]]
+  ["PRODUCTION",["References","Publishing","Exchange"]]
 ];
-tabs.push("Review");
+tabs.push("Review","Exchange"); names.Exchange="Agent exchange";
 for(const [group,items] of sections){
   el("span",nav,group,"nav-caption");
   for(const tab of items){
@@ -138,6 +138,7 @@ function overview(){
       }
     });
   }
+  authorTools(view);
   const metrics=el("div",view,undefined,"metrics");
   metric(metrics,"Manuscript words",totalWords,format.format(book.chapters.length)+" chapters","Read","Read");
   metric(metrics,"Scenes",sceneData.size,approved+" approved for release","Blueprint","Blueprint");

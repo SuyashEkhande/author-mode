@@ -33,6 +33,12 @@ For a manual installation, extract the release ZIP and copy its `author-mode` di
 
 The first question is small enough to answer: **“What do you already have for this book?”** If you bring a scene, the conversation begins there. When you return with a book folder, try **“Catch me up through the last scene and show me where I left a decision open.”**
 
+## Write in the dashboard
+
+Open **New chapter** to draft, or **Manuscript → Edit chapter** to revise existing scenes. Add a character or plot thread and choose what it connects to. The story map and charts reflect your saved edits immediately.
+
+Use **Agent exchange** to connect the book folder or download a portable edits file. You can queue an editorial question against a particular scene. In Codex or Claude Code, ask Author Mode to sync this book. The agent merges your edits, checks continuity and renders the updated workspace. Linked browsers pick that snapshot up automatically. Other browsers can import it. Pending edits live on the device until exchanged. [Exchange and recovery guide](skills/author-mode/references/workspace.md)
+
 ## See it work
 
 Open the dashboard and choose a chapter bar to read its passages. Select a numbered cell in **Editorial coverage** to find the notes behind it. The sample uses short public-domain passages from all twelve chapters of *Alice’s Adventures in Wonderland*. The review queue, citations, and chart values come from those files. [Explore the workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview)

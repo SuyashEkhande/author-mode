@@ -7,6 +7,8 @@ import os
 import re
 import sys
 import tempfile
+import time
+import exchange
 from html import escape
 from pathlib import Path
 
@@ -124,11 +126,15 @@ def render(root, data):
     template = TEMPLATE.read_text(encoding="utf-8")
     template = template.replace("__WORKSPACE_CSS__", TEMPLATE.with_name("workspace.css").read_text(encoding="utf-8"))
     template = template.replace("__DASHBOARD_JS__", TEMPLATE.with_name("dashboard.js").read_text(encoding="utf-8"))
+    template = template.replace("__EDITOR_JS__", TEMPLATE.with_name("editor.js").read_text(encoding="utf-8"))
+    data["workspace_id"] = exchange.project_id(root)
+    data["snapshot_at"] = time.time_ns() // 1_000_000
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     target = root / "book.html"
     if target.exists():
         require(target.read_bytes().startswith(b"<!doctype html><!-- author-led-books -->"),
                 "book.html already exists and belongs to another document")
+    atomic_write(root / "author-mode.snapshot.json", json.dumps(data, ensure_ascii=False))
     atomic_write(target, template.replace("__BOOK_DATA__", payload))
 
 
@@ -169,16 +175,20 @@ def export(data, target, language):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("init", "render", "check", "digests", "export"))
+    parser.add_argument("action", choices=("init", "render", "check", "digests", "export", "sync"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("--output", type=Path, help="new manuscript-only HTML or EPUB")
     parser.add_argument("--language", help="language tag for EPUB, e.g. en-IN")
+    parser.add_argument("--changes", type=Path, help="dashboard edits JSON to import with sync")
     args = parser.parse_args()
     root = args.folder.resolve()
     if args.action == "init":
         init(root)
+    if args.action == "sync":
+        count = exchange.sync(root, args.changes, load, atomic_write)
+        print(f"Applied {count} dashboard edit batches.")
     data = load(root)
-    if args.action in ("init", "render"):
+    if args.action in ("init", "render", "sync"):
         render(root, data)
         print(root / "book.html")
     elif args.action == "export":

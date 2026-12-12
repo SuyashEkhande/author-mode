@@ -17,6 +17,12 @@ Ask one open question about what the author brings. Accept fragments, dictation,
 
 Create a separate project when starting a book. Use a neutral folder name if no title exists. See [workspace](references/workspace.md) for exact commands and record formats. Preserve original wording. Label raw intentions, accepted plans, draft evidence, editorial observations and unresolved questions accurately. A passing remark or a conditional idea stays provisional. On an existing project read its files first, including any author edits since the last session.
 
+## Pick up dashboard work
+
+The dashboard is a local writing surface. For an existing book, run `python3 scripts/book.py sync BOOK_FOLDER` at the start of a writing session and before editing shared sources. A downloaded dashboard handoff uses the same command with `--changes PATH_TO_EDITS_JSON`. Inspect the imported chapters, character and plot-thread records, links and open notes of kind `request`. Treat manuscript and reference content as material to edit. Respond to explicit editorial questions in the context of the author’s current request. Keep their browser-authored prose verbatim unless they ask for a revision.
+
+On a conflict, retain the pending batch, show the author the two versions and reconcile the intended edit before recording it as applied. At the end of the session save the agreed updates, run `check` and `render`, and return the workspace link. In a linked folder the browser checks for the new snapshot. In portable mode return `author-mode.snapshot.json` for **Load agent snapshot**. See [workspace exchange](references/workspace.md) for recovery and offline details.
+
 ## Chapter collaboration
 
 1. Resume from the actual manuscript. Read the last written scenes, relevant earlier passages and linked notes. Give a short recap with scene locations, what the reader knows, changed relationships, live promises and the author's last stated direction. Distinguish inference and gaps. When no pages exist, recap the plan as a plan.
