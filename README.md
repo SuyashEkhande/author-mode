@@ -2,11 +2,11 @@
 
 # Author Mode
 
-**Write the book you have in mind. Get it ready to publish.**
+**Write your book in Codex or Claude, from the first idea to publication.**
 
-Bring the part you already have. A paragraph in your notes app, a memory you keep returning to, or thirteen chapters you haven’t opened in months. Author Mode interviews you, keeps track of what you wrote, and helps you pick up the thread. You decide what happens and write the pages.
+Bring the part you already have. A paragraph in your notes app, a memory you keep returning to, or thirteen chapters you haven’t opened in months. Author Mode interviews you, keeps track of what you wrote, and helps you pick up the thread. You decide what happens and write the pages. When you want to see how the whole book fits together, open the dashboard.
 
-[Try the live book workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview) · [Download the skill](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode.zip) · [Use the chat edition](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode-chat.md)
+[Download the skill](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode.zip) · [Use the chat edition](https://github.com/SuyashEkhande/author-mode/releases/latest/download/author-mode-chat.md) · [See a sample dashboard](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview)
 
 ## Install
 
@@ -33,17 +33,11 @@ For a manual installation, extract the release ZIP and copy its `author-mode` di
 
 The first question is small enough to answer: **“What do you already have for this book?”** If you bring a scene, the conversation begins there. When you return with a book folder, try **“Catch me up through the last scene and show me where I left a decision open.”**
 
-## Write in the dashboard
+## See your book at a glance
 
-Tell Codex or Claude **“Open my writing desk.”** Open a chapter and start typing. Your words save to the book folder.
+Ask **“Show me my dashboard”** to see your chapters, follow a character through the story map, or check which questions are still open. As you work in chat, Author Mode keeps this view up to date. If you prefer to mark up a passage in place, the local desk also supports edits and comments. [Local desk guide](skills/author-mode/references/workspace.md)
 
-Highlight a passage, choose **Codex** or **Claude**, and ask your question. The reply appears beside your draft and stays with the passage. You can keep writing while you wait. Use **Story map** to add people, plot threads and links.
-
-The desk runs on your computer. Asking sends the selected words and your question through the agent CLI you signed into. The public sample and standalone HTML use the offline editor. [Local desk and offline guide](skills/author-mode/references/workspace.md)
-
-## See it work
-
-Open the dashboard and choose a chapter bar to read its passages. Select a numbered cell in **Editorial coverage** to find the notes behind it. The sample uses short public-domain passages from all twelve chapters of *Alice’s Adventures in Wonderland*. The review queue, citations, and chart values come from those files. [Explore the workspace](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview)
+The sample uses passages from *Alice’s Adventures in Wonderland*. Click a chapter bar to read the scene or a cell in **Editorial coverage** to see the notes behind it. [Explore the sample dashboard](https://suyashekhande.github.io/author-mode/showcase/book.html#Overview)
 
 ![Author Mode workspace with manuscript analytics, a chapter-length chart, a review queue and an editorial coverage matrix](showcase/workspace.png)
 

@@ -15,7 +15,7 @@ Init creates a fresh directory, book.json, an empty manuscript directory and boo
 
 ## The local writing desk
 
-Use `open` for everyday writing. It serves one book on this computer. It opens a browser, or prints a link with `--no-browser`. Keep the process running while writing. Edits save to the manuscript as you type. A separate agent session can read the same files. If both edit the same passage at once, the desk keeps the unsaved draft open and offers a copy.
+Use chat for the writing session. When the author asks for the dashboard, reuse its link or start `open BOOK_FOLDER --no-browser` in a background process and give them the printed link. For a dashboard request, change the link’s fragment to `#Overview` so it opens on the whole book. Edits save to the manuscript as you type. A separate agent session can read the same files. If both edit the same passage at once, the desk keeps the unsaved draft open and offers a copy.
 
 Select words in a chapter and ask a question. The desk starts a fresh Codex or Claude CLI request using your local sign-in and plan. It sends the selected passage and question. You can keep writing while it answers. Open the chapter again to see past replies. **Find passage** jumps to the words if they can still be found. Replies are stored in `.author-mode-feedback/` in the book folder. They stay out of the reader, snapshot and book export. Reopen the desk after installing a CLI if needed.
 

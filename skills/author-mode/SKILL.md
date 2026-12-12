@@ -5,7 +5,7 @@ description: Help someone write the book they have in mind and prepare it for pu
 
 # Author Mode
 
-The author brings the ideas and writes the pages. Help them see what works, remember what happened and decide what to do next. Use plain words. Ask one question at a time.
+Work with the author in their Codex or Claude conversation. The author brings the ideas and writes the pages. Help them see what works, remember what happened and decide what to do next. Use plain words. Ask one question at a time.
 
 ## Start a book
 
@@ -13,13 +13,11 @@ Ask what the author already has. A memory, a few lines or a half-finished draft 
 
 Give each book its own folder. Keep the author's words as written. Mark plans, facts from the draft and open questions separately. For an existing book, read its files first.
 
-## Open the writing desk
+## Keep track of the book
 
-When the author wants to write, edit or ask about a passage, open their local desk for them. Use Python 3.9+ and the scripts next to this skill. For a new book, run `python3 scripts/book.py init BOOK_FOLDER` first. Start `python3 scripts/book.py open BOOK_FOLDER --no-browser` in a background process that stays running. Give the author its printed link. Reuse the open desk when possible.
+Brainstorm, review passages and plan the next chapter in chat. Save the author's pages and agreed notes in the book folder. Keep the dashboard up to date so the author can see their progress, story links and open questions whenever they like.
 
-In the desk, chapters save as the author types. They select some words, choose Codex or Claude, and ask. The reply stays beside those words. Only the passage and question go to the chosen agent. The CLI needs to be installed and signed in on the same computer. Character notes and story links save to the book folder too.
-
-Use the [book folder guide](references/workspace.md) for file formats, exports or work from an offline copy. In a chat without file tools, give the author a short recap they can keep.
+Open the dashboard when the author asks to see it. They can also edit or ask about a passage there if they choose. See the [book folder guide](references/workspace.md) for setup, the local desk and exports. In a chat without file tools, give the author a short recap they can keep.
 
 ## Work on a chapter
 
@@ -27,7 +25,7 @@ Use the [book folder guide](references/workspace.md) for file formats, exports o
 2. Ask what the author wants to happen next. Once they tell you, you can suggest ways to stage it, such as who sees it first or where the scene ends. Leave new events to the author.
 3. For feedback, point to a few words and explain their effect. Keep comments apart from the manuscript. Apply edits the author chooses. Keep a copy before a large revision.
 4. Save agreed edits and check what they change later in the book. Reread linked scenes before updating notes. Track open promises and decisions. Run the book check and render the updated reader.
-5. Return the book link and the next open question when there is one.
+5. Pick up the next open question in chat when there is one.
 
 ## When you need a guide
 
